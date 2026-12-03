@@ -4,6 +4,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'firebase_options.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
+import 'screens/profile_screen.dart';
+import 'screens/parametres_screen.dart';
 import 'services/auth_service.dart';
 
 Future<void> main() async {
@@ -24,6 +26,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
+        '/parametres': (context) => const ParametresScreen(),
       },
       home: StreamBuilder<User?>(
         stream: AuthService().authChanges,
@@ -34,14 +37,7 @@ class MyApp extends StatelessWidget {
             );
           }
           if (snap.hasData) {
-            return Scaffold(
-              body: Center(
-                child: ElevatedButton(
-                  onPressed: () => AuthService().logout(),
-                  child: const Text('Connecté ✅ — Déconnexion'),
-                ),
-              ),
-            );
+            return ProfileScreen(uid: snap.data!.uid);
           }
           return const LoginScreen();
         },
