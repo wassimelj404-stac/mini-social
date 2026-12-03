@@ -21,4 +21,20 @@ class UserService {
       'bio': bio,
     }, SetOptions(merge: true));
   }
+
+  Future<List<AppUser>> rechercher(String texte) async {
+    final q = texte.trim().toLowerCase();
+    if (q.isEmpty) return [];
+    final snap = await _db
+        .collection('users')
+        .orderBy('nomMinuscule')
+        .startAt([q])
+        .endAt(['$q\uf8ff'])
+        .limit(20)
+        .get();
+    return snap.docs
+        .map((d) => AppUser.fromMap(d.id, d.data()))
+        .where((u) => u.uid != currentUid)
+        .toList();
+  }
 }

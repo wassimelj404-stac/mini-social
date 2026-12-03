@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/app_user.dart';
+import 'recherche_screen.dart';
 import '../services/user_service.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -15,12 +16,21 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Profil'),
         actions: [
-          if (estMoi)
+          if (estMoi) ...[
+            IconButton(
+              icon: const Icon(Icons.search),
+              tooltip: 'Rechercher',
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const RechercheScreen()),
+              ),
+            ),
             IconButton(
               icon: const Icon(Icons.settings),
               tooltip: 'Paramètres',
               onPressed: () => Navigator.pushNamed(context, '/parametres'),
             ),
+          ],
         ],
       ),
       body: StreamBuilder<AppUser?>(
